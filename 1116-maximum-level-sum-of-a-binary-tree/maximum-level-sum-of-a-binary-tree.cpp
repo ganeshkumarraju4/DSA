@@ -11,41 +11,35 @@
  */
 class Solution {
 public:
-
     int maxLevelSum(TreeNode* root) {
+        queue<TreeNode* >q;
+        q.push(root);
 
-        queue<pair<int,TreeNode*>>q;
-        q.push({1,root});
+        
         long long maxSum = root->val;
-        long long currSum = 0;
-        int level = 1;
-        int prevLevel = 1;
+        int ans = 1;
+        int currLevel = 1;
 
         while(!q.empty()){
-            TreeNode* node = q.front().second;
-            int currLevel = q.front().first;
-            q.pop();
-
-            if(prevLevel != currLevel){
-                
-                if(currSum > maxSum){
-                    maxSum = currSum;
-                    level = prevLevel;
+            int n = q.size();
+            long long currSum = 0;
+            for(int i=0;i<n;i++){
+                TreeNode* node = q.front();
+                q.pop();
+                currSum += node->val;
+                if(node->left){
+                    q.push(node->left);
                 }
-                prevLevel = currLevel;
-                currSum = node->val;
+                if(node->right){
+                    q.push(node->right);
+                }
             }
-            else currSum += node->val;
-
-            if(node->left){
-                q.push({currLevel+1,node->left});
+            if(currSum > maxSum){
+                ans = currLevel;
+                maxSum = currSum;
             }
-            if(node->right){
-                q.push({currLevel+1,node->right});
-            }
+            currLevel++;
         }
-        if(currSum > maxSum)return prevLevel;
-
-        return level;
+        return ans;
     }
 };
